@@ -1,0 +1,4 @@
+=====================================================
+  Semaphore UI - Image personnalisée FIACK TP4
+  Construite avec : Terraform + Ansible + Docker
+=====================================================

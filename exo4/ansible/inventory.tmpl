@@ -1,0 +1,17 @@
+[appserver]
+appserver ansible_host=${appserver_ip}
+
+[dbserver]
+dbserver ansible_host=${dbserver_ip}
+
+[all:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=${ssh_key}
+ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+ansible_python_interpreter=/usr/bin/python3
+
+# Variables de configuration Semaphore / MySQL
+db_private_ip=${dbserver_private_ip}
+mysql_password=${mysql_password}
+semaphore_admin_password=${semaphore_admin_password}
+semaphore_access_key_encryption=${semaphore_access_key_encryption}

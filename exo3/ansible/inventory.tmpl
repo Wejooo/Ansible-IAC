@@ -1,0 +1,11 @@
+[webserver]
+webserver ansible_host=${webserver_ip}
+
+[dbserver]
+dbserver ansible_host=${dbserver_ip} mysql_root_password=${mysql_root_password}
+
+[all:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=${ssh_key}
+ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+ansible_python_interpreter=/usr/bin/python3

@@ -1,0 +1,5 @@
+# Paquets Python installés au démarrage de Semaphore
+# (utiles pour exécuter des playbooks qui manipulent AWS, Docker, etc.)
+boto3
+docker
+requests

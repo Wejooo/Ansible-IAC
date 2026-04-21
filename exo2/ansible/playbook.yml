@@ -1,0 +1,52 @@
+---
+- name: Installer et lancer Nginx sur toutes les instances
+  hosts: web
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Attendre que les instances soient joignables
+      ansible.builtin.wait_for_connection:
+        delay: 5
+        timeout: 120
+
+  tasks:
+    - name: Mettre à jour le cache APT
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Installer Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Démarrer et activer Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Déposer une page d'accueil personnalisée
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: |
+          <!DOCTYPE html>
+          <html>
+            <head><title>{{ inventory_hostname }}</title></head>
+            <body>
+              <h1>Hello depuis {{ inventory_hostname }}</h1>
+              <p>IP publique : {{ ansible_host }}</p>
+            </body>
+          </html>
+        mode: '0644'
+
+    - name: Vérifier que Nginx répond sur le port 80
+      ansible.builtin.uri:
+        url: http://127.0.0.1
+        status_code: 200
+      register: nginx_check
+
+    - name: Afficher le statut
+      ansible.builtin.debug:
+        msg: "Nginx OK sur {{ inventory_hostname }} ({{ ansible_host }})"
